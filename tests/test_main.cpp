@@ -17,7 +17,9 @@
 namespace pso::tests {
 void runVecTests();
 void runExceptionsTests();
-// TODO(equipo): Declarar runFunctionsTests(), runPsoTests() y runIoTests() en fases 2-4.
+void runFunctionsTests();
+void runPsoTests();
+void runIoTests();
 } // namespace pso::tests
 
 int main(int argc, char* argv[]) {
@@ -30,7 +32,17 @@ int main(int argc, char* argv[]) {
         if (suite == "all" || suite == "exceptions") {
             pso::tests::runExceptionsTests();
         }
-        if (suite != "all" && suite != "vec" && suite != "exceptions") {
+        if (suite == "all" || suite == "functions") {
+            pso::tests::runFunctionsTests();
+        }
+        if (suite == "all" || suite == "pso") {
+            pso::tests::runPsoTests();
+        }
+        if (suite == "all" || suite == "io") {
+            pso::tests::runIoTests();
+        }
+        if (suite != "all" && suite != "vec" && suite != "exceptions" &&
+            suite != "functions" && suite != "pso" && suite != "io") {
             std::cerr << "Suite de pruebas desconocida: " << suite << "\n";
             return 2;
         }

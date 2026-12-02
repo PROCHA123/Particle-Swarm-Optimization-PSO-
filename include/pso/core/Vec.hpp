@@ -286,6 +286,22 @@ public:
     }
 
     /**
+     * @brief Producto elemento a elemento (Hadamard): (a * b)[i] = a[i] * b[i].
+     *
+     * Util en PSO para multiplicar vectores aleatorios r1, r2 por (pbest - x) y (gbest - x).
+     *
+     * @throws DimensionMismatchException si las dimensiones difieren.
+     */
+    Vec operator*(const Vec& other) const {
+        checkSameSize(other, "operator*");
+        Vec result(size_);
+        for (std::size_t i = 0; i < size_; ++i) {
+            result.data_[i] = data_[i] * other.data_[i];
+        }
+        return result;
+    }
+
+    /**
      * @brief Producto escalar * vector (definido como hidden friend).
      *
      * Por que hidden friend y no plantilla externa: al no ser una plantilla

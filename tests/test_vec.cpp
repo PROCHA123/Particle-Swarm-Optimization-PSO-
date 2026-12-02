@@ -119,6 +119,9 @@ void testArithmeticOperatorsAndStream() {
     PSO_ASSERT(scaledLeft == scaledRight);
     PSO_ASSERT(scaledInt == scaledRight);
 
+    Vec<double> hadamard = a * b;
+    PSO_ASSERT((hadamard == Vec<double>{4.0, -2.0, 1.5}));
+
     Vec<double> acc{10.0, 10.0, 10.0};
     acc += a;
     PSO_ASSERT((acc == Vec<double>{11.0, 12.0, 13.0}));

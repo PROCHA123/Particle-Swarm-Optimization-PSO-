@@ -67,6 +67,23 @@ endif()
 # ------------------------------------------------------------------------------
 set(PSO_LIB_SOURCES
     src/Exceptions.cpp
+    src/Rastrigin.cpp
+    src/Sphere.cpp
+    src/Rosenbrock.cpp
+    src/Ackley.cpp
+    src/FunctionFactory.cpp
+    src/Random.cpp
+    src/PSOConfig.cpp
+    src/Result.cpp
+    src/Particle.cpp
+    src/Swarm.cpp
+    src/Topology.cpp
+    src/SequentialPSO.cpp
+    src/ThreadPool.cpp
+    src/ParallelPSO.cpp
+    src/ResultLog.cpp
+    src/Checkpoint.cpp
+    src/ConfigParser.cpp
 )
 
 add_library(pso_lib STATIC ${PSO_LIB_SOURCES})
@@ -82,6 +99,12 @@ target_link_libraries(pso_lib
 )
 
 # ------------------------------------------------------------------------------
+# Aplicacion de consola: pso_app
+# ------------------------------------------------------------------------------
+add_executable(pso_app src/main.cpp)
+target_link_libraries(pso_app PRIVATE pso_lib)
+
+# ------------------------------------------------------------------------------
 # Pruebas unitarias (CTest) - sin dependencias externas
 # ------------------------------------------------------------------------------
 enable_testing()
@@ -90,6 +113,9 @@ set(PSO_TEST_SOURCES
     tests/test_main.cpp
     tests/test_vec.cpp
     tests/test_exceptions.cpp
+    tests/test_functions.cpp
+    tests/test_pso.cpp
+    tests/test_io.cpp
 )
 
 add_executable(pso_tests ${PSO_TEST_SOURCES})
@@ -97,6 +123,9 @@ target_link_libraries(pso_tests PRIVATE pso_lib)
 
 add_test(NAME test_vec COMMAND pso_tests vec)
 add_test(NAME test_exceptions COMMAND pso_tests exceptions)
+add_test(NAME test_functions COMMAND pso_tests functions)
+add_test(NAME test_pso COMMAND pso_tests pso)
+add_test(NAME test_io COMMAND pso_tests io)
 
 # ------------------------------------------------------------------------------
 # Target 'asan': configura, compila y ejecuta las pruebas en una subcarpeta
@@ -116,7 +145,5 @@ add_custom_target(asan
     USES_TERMINAL
 )
 
-# TODO(equipo): Fase 2 - agregar fuentes de funciones, topologia, Particle, Swarm y SequentialPSO a pso_lib, y tests/test_functions.cpp.
-# TODO(equipo): Fase 3 - agregar ThreadPool y ParallelPSO a pso_lib, y tests/test_pso.cpp.
 # TODO(equipo): Fase 4 - agregar ResultLog, Checkpoint, ConfigParser a pso_lib, tests/test_io.cpp y ejecutable pso_app.
 # TODO(equipo): Fase 5 - agregar ejecutable pso_bench (bench/benchmark.cpp).
