@@ -1,0 +1,33 @@
+# Directorios de compilacion
+build/
+build-*/
+cmake-build-*/
+out/
+
+# Binarios y objetos generados
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# Archivos de datos y resultados generados por ejecuciones/benchmarks
+*.bin
+*.ckpt
+*.csv
+*.png
+data/*.bin
+data/*.ckpt
+data/*.csv
+
+# Entornos locales / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+__pycache__/
