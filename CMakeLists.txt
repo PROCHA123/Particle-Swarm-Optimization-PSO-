@@ -105,6 +105,12 @@ add_executable(pso_app src/main.cpp)
 target_link_libraries(pso_app PRIVATE pso_lib)
 
 # ------------------------------------------------------------------------------
+# Benchmark de rendimiento: pso_bench
+# ------------------------------------------------------------------------------
+add_executable(pso_bench bench/benchmark.cpp)
+target_link_libraries(pso_bench PRIVATE pso_lib)
+
+# ------------------------------------------------------------------------------
 # Pruebas unitarias (CTest) - sin dependencias externas
 # ------------------------------------------------------------------------------
 enable_testing()
