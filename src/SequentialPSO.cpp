@@ -40,6 +40,7 @@ Result SequentialPSO::runFromSwarm(const ObjectiveFunction& function,
     const std::unique_ptr<Topology> topology = TopologyFactory::create(config.topology);
 
     Result result;
+    result.iterationsCompleted = startIteration;
     result.convergenceHistory.reserve(
         config.maxIterations > startIteration ? config.maxIterations - startIteration : 0);
 

@@ -71,6 +71,9 @@ int runOptimization(const pso::CliOptions& options) {
     if (!options.resumePath.empty()) {
         pso::CheckpointData ckpt = pso::Checkpoint::load(options.resumePath);
         config = ckpt.config;
+        if (options.hasItersOverride) {
+            config.maxIterations = options.config.maxIterations;
+        }
         startIter = ckpt.nextIteration;
         resumedSwarm = std::make_unique<pso::Swarm>(std::move(ckpt.swarm));
         std::cout << "Reanudando desde checkpoint '" << options.resumePath

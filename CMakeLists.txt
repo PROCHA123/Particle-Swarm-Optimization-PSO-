@@ -60,6 +60,10 @@ else()
     elseif(ENABLE_UBSAN)
         target_compile_options(pso_compile_options INTERFACE -fsanitize=undefined -g -O1 -fno-omit-frame-pointer)
         target_link_options(pso_compile_options INTERFACE -fsanitize=undefined)
+    elseif(MINGW)
+        # En MinGW enlazamos estaticamente libstdc++/libgcc/winpthread para que los .exe
+        # funcionen sin depender de tener las DLL de MinGW en el PATH del sistema.
+        target_link_options(pso_compile_options INTERFACE -static)
     endif()
 endif()
 
