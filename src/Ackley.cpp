@@ -12,6 +12,7 @@
 #include "pso/errors/Exceptions.hpp"
 
 #include <cmath>
+#include <cstddef>
 
 namespace pso {
 

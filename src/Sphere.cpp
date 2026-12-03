@@ -11,6 +11,8 @@
 #include "pso/functions/Sphere.hpp"
 #include "pso/errors/Exceptions.hpp"
 
+#include <cstddef>
+
 namespace pso {
 
 double Sphere::evaluate(const Vec<double>& x) const {

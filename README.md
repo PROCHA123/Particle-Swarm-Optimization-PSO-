@@ -1,6 +1,6 @@
 # pso-cpp: Optimizacion por Enjambre de Particulas (PSO) en C++17
 
-Biblioteca modular y aplicacion de consola en **C++17** (sin dependencias externas) que implementa el algoritmo **Particle Swarm Optimization (PSO)** en variantes **secuencial** y **paralela** sobre un `ThreadPool` propio, con reproducibilidad determinista independiente del numero de hilos.
+Biblioteca modular y aplicacion de consola en **C++17** implementa el algoritmo **Particle Swarm Optimization (PSO)** en variantes **secuencial** y **paralela** sobre un `ThreadPool` propio.
 
 ## Modelo matematico
 

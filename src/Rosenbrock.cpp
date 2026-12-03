@@ -11,6 +11,8 @@
 #include "pso/functions/Rosenbrock.hpp"
 #include "pso/errors/Exceptions.hpp"
 
+#include <cstddef>
+
 namespace pso {
 
 double Rosenbrock::evaluate(const Vec<double>& x) const {
