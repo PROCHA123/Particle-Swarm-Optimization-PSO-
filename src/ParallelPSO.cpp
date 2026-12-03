@@ -108,6 +108,7 @@ Result ParallelPSO::runFromSwarm(const ObjectiveFunction& function,
     ThreadPool pool(workerCount);
 
     Result result;
+    result.iterationsCompleted = startIteration;
     result.convergenceHistory.reserve(
         config.maxIterations > startIteration ? config.maxIterations - startIteration : 0);
 

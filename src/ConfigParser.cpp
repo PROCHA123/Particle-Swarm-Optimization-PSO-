@@ -193,6 +193,7 @@ CliOptions ConfigParser::parseArgs(int argc, char* argv[]) {
             applyKeyValue("dim", requireNextArg(i, argc, argv, arg), 0, options.config);
         } else if (arg == "--iters") {
             applyKeyValue("iters", requireNextArg(i, argc, argv, arg), 0, options.config);
+            options.hasItersOverride = true;
         } else if (arg == "--w") {
             applyKeyValue("w", requireNextArg(i, argc, argv, arg), 0, options.config);
         } else if (arg == "--c1") {

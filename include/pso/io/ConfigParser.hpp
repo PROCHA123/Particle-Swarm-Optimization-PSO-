@@ -26,6 +26,7 @@ struct CliOptions {
     bool showHelp = false;
     bool readLogMode = false;
     bool hasRecordIndex = false;
+    bool hasItersOverride = false;
     std::size_t recordIndex = 0;
 
     std::string configFile;
